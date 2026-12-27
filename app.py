@@ -6,7 +6,7 @@ from pypdf import PdfReader
 client = genai.Client(api_key=st.secrets["GEMINI_KEY"])
 
 st.title("NeuroPulse")
-st.markdown("<style>.stApp{background:linear-gradient(135deg,#eef2ff,#fdf4ff);color:#111827} [data-testid='stChatMessage'] *{color:#111827!important} [data-testid='stSidebar']{background:#1e1b4b} [data-testid='stSidebar'] *{color:white!important} [data-testid='stSidebar'] button *{color:#1e1b4b!important} h1{color:#6d28d9!important}</style>", unsafe_allow_html=True)
+st.markdown("<style>.stApp{background:#000000;color:white} [data-testid='stChatMessage'] *{color:white!important} [data-testid='stChatInput']{background:#1f1f1f;border-radius:24px} [data-testid='stChatInput'] textarea{color:white!important;background:#1f1f1f!important} [data-testid='stSidebar']{background:#111111} [data-testid='stSidebar'] *{color:white!important} [data-testid='stSidebar'] button *{color:white!important} h1{color:white!important}</style>", unsafe_allow_html=True)if "messages" not in st.session_state:
 if "messages" not in st.session_state:
     st.session_state.messages = []
 st.sidebar.title("🧠 NeuroPulse")
