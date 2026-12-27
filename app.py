@@ -12,11 +12,11 @@ st.markdown("<style>[data-testid='stChatInput'] textarea{color:white!important;b
 st.markdown("<style>[data-testid='stSidebar']{background:#111} [data-testid='stSidebar'] *{color:white!important} [data-testid='stSidebar'] button{background:#1f1f1f!important} h1{color:white!important}</style>", unsafe_allow_html=True)if "messages" not in st.session_state:
 if "messages" not in st.session_state: 
     st.session_state.messages = []
-    st.sidebar.title("🧠 NeuroPulse")
+st.sidebar.title("🧠 NeuroPulse")
 if st.sidebar.button("＋ New chat"):
     st.session_state.messages = []
     st.rerun()
-    st.sidebar.subheader("Chat history")
+st.sidebar.subheader("Chat history")
 for i, msg in enumerate(st.session_state.messages):
     expander = st.sidebar.expander("• " + msg["text"][:40]) if msg["role"] == "user" else None
     _= expander.write(msg["text"] + "\n\n" + (st.session_state.messages[i + 1]["text"] if i + 1 < len(st.session_state.messages) else "")) if expander else None 
