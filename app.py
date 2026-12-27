@@ -6,19 +6,18 @@ from pypdf import PdfReader
 client = genai.Client(api_key=st.secrets["GEMINI_KEY"])
 
 st.title("NeuroPulse")
-uploaded_file = st.file_uploader("Upload a file (PDF, TXT or CSV)", type=["pdf", "txt", "csv"])
-file_text = ""
-if uploaded_file is not None:
-    file_text = "\n".join(page.extract_text() or "" for page in PdfReader(io.BytesIO(uploaded_file.getvalue())).pages) if uploaded_file.name.lower().endswith(".pdf") else uploaded_file.getvalue().decode("utf-8", errors="ignore")
-    st.success(f"File loaded: {uploaded_file.name}")
+
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
 for msg in st.session_state.messages:
     st.chat_message(msg["role"]).write(msg["text"])
-
-question = st.chat_input("Ask NeuroPulse...")
-if question:
+submission = st.chat_input("Ask NeuroPulse...", accept_file=True, file_type=["pdf", "txt", "csv"])
+question = submission.text if submission else ""
+if question or (submission and submission.files):
+    question = question or "Please analyse the attached file."
+    uploaded_file = submission.files[0] if submission.files else None
+    file_text = (("\n".join(page.extract_text() or "" for page in PdfReader(io.BytesIO(uploaded_file.getvalue())).pages) if uploaded_file.name.lower().endswith(".pdf") else uploaded_file.getvalue().decode("utf-8", errors="ignore")) if uploaded_file else "")
     st.session_state.messages.append({"role": "user", "text": question})
     st.chat_message("user").write(question)
     history = "\n".join([m["role"] + ": " + m["text"] for m in st.session_state.messages])
