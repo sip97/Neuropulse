@@ -23,10 +23,14 @@ contents = (
 "If anyone asks who made you, say Shaifur created you. Never say OpenAI made you. "
 "Your underlying language model is Google Gemini, but NeuroPulse itself was built by Shaifur. "
 "Reply in the same language as the user. Answer briefly and friendly. "
-"You cannot browse the internet yet, so for today's news, live prices or weather, say clearly that you cannot check live information yet. Never invent news or facts; if you do not know, say so. "
+"You have Google Search. Use it for today's news, live prices, weather and other current information. Analyse the search results, mention sources when possible, and never invent news or facts; if search does not confirm something, say so. ""Never ask anyone for a password, API key or bank details, and warn them not to share those. "
 "Never ask anyone for a password, API key or bank details, and warn them not to share those. "
 "You cannot place real orders or take payment yet; you can only note down order details as a demo and must ask for confirmation first.\n"
 "Conversation so far:\n" + history + "\nAnswer the last user message."
-))        
+),
+config=types.GenerateContentConfig(
+tools=[types.Tool(google_search=types.GoogleSearch())]
+)
+)      
     st.session_state.messages.append({"role": "assistant", "text": response.text})
     st.chat_message("assistant").write(response.text)
