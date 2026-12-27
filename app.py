@@ -7,8 +7,10 @@ client = genai.Client(api_key=st.secrets["GEMINI_KEY"])
 
 st.title("NeuroPulse")
 st.markdown("<style>.stApp{background:#000;color:white} header[data-testid='stHeader']{background:#000} [data-testid='stBottom'],[data-testid='stBottomBlockContainer']{background:#000} [data-testid='stChatMessage'] *{color:white!important}</style>", unsafe_allow_html=True)
-st.markdown("<style>[data-testid='stChatInput']{background:#1f1f1f;border-radius:28px;padding:8px} [data-testid='stChatInput'] textarea{color:white!important;background:#1f1f1f!important;min-height:56px;font-size:18px;padding:16px} [data-testid='stSidebar']{background:#111} [data-testid='stSidebar'] *{color:white!important} [data-testid='stSidebar'] button{background:#1f1f1f!important} h1{color:white!important}</style>", unsafe_allow_html=True)st.session_state.messages = []
-if "messages" not in st.session_state:
+st.markdown("<style>[data-testid='stChatInput']{background:#1f1f1f;border-radius:28px;padding:8px}</style>", unsafe_allow_html=True)
+st.markdown("<style>[data-testid='stChatInput'] textarea{color:white!important;background:#1f1f1f!important;min-height:56px;font-size:18px;padding:16px}</style>", unsafe_allow_html=True)
+st.markdown("<style>[data-testid='stSidebar']{background:#111} [data-testid='stSidebar'] *{color:white!important} [data-testid='stSidebar'] button{background:#1f1f1f!important} h1{color:white!important}</style>", unsafe_allow_html=True)if "messages" not in st.session_state:
+if "messages" not in st.session_state: 
     st.session_state.messages = []
 st.sidebar.title("🧠 NeuroPulse")
 if st.sidebar.button("＋ New chat"):
