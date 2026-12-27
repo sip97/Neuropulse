@@ -1,10 +1,16 @@
 import streamlit as st
 from google import genai
 from google. genai import types
+import io 
+from pypdf import PdfReader
 client = genai.Client(api_key=st.secrets["GEMINI_KEY"])
 
 st.title("NeuroPulse")
-
+uploaded_file = st.file_uploader("Upload a file (PDF, TXT or CSV)", type=["pdf", "txt", "csv"])
+file_text = ""
+if uploaded_file is not None:
+    file_text = "\n".join(page.extract_text() or "" for page in PdfReader(io.BytesIO(uploaded_file.getvalue())).pages) if uploaded_file.name.lower().endswith(".pdf") else uploaded_file.getvalue().decode("utf-8", errors="ignore")
+    st.success(f"File loaded: {uploaded_file.name}")
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
@@ -26,7 +32,7 @@ contents = (
 "You have Google Search. Use it for today's news, live prices, weather and other current information. Analyse the search results, mention sources when possible, and never invent news or facts; if search does not confirm something, say so. ""Never ask anyone for a password, API key or bank details, and warn them not to share those. "
 "Never ask anyone for a password, API key or bank details, and warn them not to share those. "
 "You cannot place real orders or take payment yet; you can only note down order details as a demo and must ask for confirmation first.\n"
-"Conversation so far:\n" + history + "\nAnswer the last user message."
+"Uploaded file content (may be empty):\n" + file_text[:20000] + "\n""Conversation so far:\n" + history + "\nAnswer the last user message."
 ),
 config=types.GenerateContentConfig(
 tools=[types.Tool(google_search=types.GoogleSearch())]
