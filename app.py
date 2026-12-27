@@ -14,8 +14,9 @@ if st.sidebar.button("＋ New chat"):
     st.session_state.messages = []
     st.rerun()
 st.sidebar.subheader("Chat history")
-for msg in st.session_state.messages:
-    st.sidebar.write("• " + msg["text"][:40]) if msg["role"] == "user" else None 
+for i, msg in enumerate(st.session_state.messages):
+    expander = st.sidebar.expander("• " + msg["text"][:40]) if msg["role"] == "user" else None
+    expander.write(msg["text"] + "\n\n" + (st.session_state.messages[i + 1]["text"] if i + 1 < len(st.session_state.messages) else "")) if expander else None 
 for msg in st.session_state.messages:
     st.chat_message(msg["role"]).write(msg["text"])
 submission = st.chat_input("Ask NeuroPulse...", accept_file=True, file_type=["pdf", "txt", "csv"])
