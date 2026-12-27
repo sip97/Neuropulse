@@ -32,5 +32,19 @@ config=types.GenerateContentConfig(
 tools=[types.Tool(google_search=types.GoogleSearch())]
 )
 )      
-    st.session_state.messages.append({"role": "assistant", "text": response.text})
-    st.chat_message("assistant").write(response.text)
+answer = response.text
+sources = []
+try:
+chunks = response.candidates[0].grounding_metadata.grounding_chunks or []
+for chunk in chunks:
+if chunk.web and chunk.web.uri:
+title = chunk.web.title or chunk.web.uri
+link = f"- [{title}]({chunk.web.uri})"
+if link not in sources:
+sources.append(link)
+except Exception:
+sources = []
+if sources:
+answer += "\n\nSources:\n" + "\n".join(sources[:5])
+st.session_state.messages.append({"role": "assistant", "text": answer})
+st.chat_message("assistant").write(answer)
