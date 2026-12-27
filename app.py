@@ -9,7 +9,13 @@ st.title("NeuroPulse")
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
-
+st.sidebar.title("🧠 NeuroPulse")
+if st.sidebar.button("＋ New chat"):
+    st.session_state.messages = []
+    st.rerun()
+st.sidebar.subheader("Chat history")
+for msg in st.session_state.messages:
+    st.sidebar.write("• " + msg["text"][:40]) if msg["role"] == "user" else None 
 for msg in st.session_state.messages:
     st.chat_message(msg["role"]).write(msg["text"])
 submission = st.chat_input("Ask NeuroPulse...", accept_file=True, file_type=["pdf", "txt", "csv"])
